@@ -1,0 +1,29 @@
+class Solution:
+    def partition(self, s: str) -> List[List[str]]:
+        res = []
+
+        def dfs(i, cur):
+            if i == len(s):
+                res.append(cur.copy())
+                return
+
+            for j in range(i, len(s)):
+                if not self.is_pali(i, j, s):
+                    continue
+                
+                cur.append(s[i:j+1])
+                dfs(j+1, cur)
+                cur.pop()
+            
+        dfs(0, [])
+        return res
+
+    def is_pali(self, i, j, s):
+        while i < j:
+            if s[i] != s[j]:
+                return False
+            i += 1
+            j -= 1
+        
+        return True
+    
